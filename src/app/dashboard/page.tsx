@@ -25,6 +25,8 @@ function Bar({ label, value, total, color }: { label: string; value: number; tot
 export default async function Dashboard() {
   const session = await getSession();
   if (session?.role === "SUPER_ADMIN") redirect("/platform/schools");
+    if (session?.role === "TEACHER") redirect("/teacher");
+  if (session?.role === "STUDENT") redirect("/student");
   if (!session?.schoolId) redirect("/login");
   const schoolId = session.schoolId;
 
