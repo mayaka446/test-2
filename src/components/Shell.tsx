@@ -7,8 +7,9 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 
 const nav = [
   { group: "OVERVIEW", links: [{ label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },    { label: "My courses", path: "/courses", icon: BookOpen }, { label: "Help & FAQ", path: "/help", icon: HelpCircle }] },
-  { group: "SCHOOL MANAGEMENT", links: [
+   { group: "SCHOOL MANAGEMENT", links: [
     { label: "Students", path: "/students", icon: Users }, { label: "Staff", path: "/staff", icon: UserRound },
+    { label: "Teachers & courses", path: "/teaching", icon: UserRound }, { label: "Courses", path: "/courses", icon: BookOpen },
     { label: "Classes & subjects", path: "/academics", icon: School }, { label: "Attendance", path: "/attendance", icon: ClipboardCheck }
   ] },
   { group: "TEACHING & LEARNING", links: [
