@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/auth";
 import { validatePhoto, PhotoError } from "@/lib/photo";
 import { DEPARTMENTS } from "@/lib/departments";
+import { staffWhere } from "@/lib/scope";
 
 // The staff number is generated on the server, so the client never sends it.
 const schema = z.object({
@@ -32,9 +33,9 @@ async function generateStaffNo(): Promise<string> {
 
 export async function GET() {
   try {
-    const user = await requireRole(["ADMIN"]);
+    const user = await requireRole(["ADMIN", "TEACHER", "BURSAR", "STUDENT"]);
     return NextResponse.json(
-      await prisma.staff.findMany({ where: { schoolId: user.schoolId }, orderBy: { name: "asc" } })
+      await prisma.staff.findMany({ where: staffWhere(user), orderBy: { name: "asc" } })
     );
   } catch {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
