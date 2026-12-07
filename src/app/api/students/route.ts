@@ -5,6 +5,7 @@ import { requireRole } from "@/lib/auth";
 import { generateAdmissionNo } from "@/lib/admission";
 import { validatePhoto, PhotoError } from "@/lib/photo";
 import { isValidGrade } from "@/lib/grades";
+import { studentWhere } from "@/lib/scope";
 
 // admissionNo is generated on the server, so the client never sends it.
 const schema = z.object({
@@ -22,9 +23,9 @@ const schema = z.object({
 
 export async function GET() {
   try {
-    const user = await requireRole(["ADMIN", "TEACHER", "BURSAR"]);
+    const user = await requireRole(["ADMIN", "TEACHER", "BURSAR", "STUDENT"]);
     const students = await prisma.student.findMany({
-      where: { schoolId: user.schoolId, active: true },
+      where: { ...(await studentWhere(user)), active: true },
       orderBy: { admissionNo: "asc" },
     });
     return NextResponse.json(students);
