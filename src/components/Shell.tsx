@@ -6,7 +6,7 @@ import BackButton from "@/components/BackButton";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 const nav = [
-  { group: "OVERVIEW", links: [{ label: "Dashboard", path: "/dashboard", icon: LayoutDashboard }, { label: "Help & FAQ", path: "/help", icon: HelpCircle }] },
+  { group: "OVERVIEW", links: [{ label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },    { label: "My courses", path: "/courses", icon: BookOpen }, { label: "Help & FAQ", path: "/help", icon: HelpCircle }] },
   { group: "SCHOOL MANAGEMENT", links: [
     { label: "Students", path: "/students", icon: Users }, { label: "Staff", path: "/staff", icon: UserRound },
     { label: "Classes & subjects", path: "/academics", icon: School }, { label: "Attendance", path: "/attendance", icon: ClipboardCheck }
@@ -25,7 +25,18 @@ export default async function Shell({ children }: { children: React.ReactNode })
   if (!session) redirect("/login");
   const allowed = (path: string) => {
     if (path === "/help") return true;
-    if (session.role === "TEACHER") return !["/finance"].includes(path);
+   if (session.role === "TEACHER")
+  return [
+    "/dashboard",
+    "/teacher",
+    "/courses",
+    "/students",
+    "/attendance",
+    "/results",
+    "/assignments",
+    "/lesson-notes",
+    "/help"
+  ].includes(path);
     if (session.role === "STUDENT") return ["/dashboard", "/results", "/assignments", "/lesson-notes", "/attendance"].includes(path);
     if (session.role === "BURSAR") return ["/dashboard", "/students", "/finance", "/reports"].includes(path);
     return true;
