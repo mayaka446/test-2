@@ -361,6 +361,8 @@ model GradingBand {
   grade       String
   description String?
   @@unique([curriculum, name, grade])
+}
+
 model TeachingAssignment {
   schoolId   String?
   school     School?  @relation(fields: [schoolId], references: [id])
@@ -373,4 +375,4 @@ model TeachingAssignment {
   subject    Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
   @@unique([staffId, subjectId, curriculum, grade])
 }
-}
+
