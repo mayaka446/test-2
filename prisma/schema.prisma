@@ -371,8 +371,35 @@ model TeachingAssignment {
   subjectId  String
   curriculum Curriculum
   grade      String
+  modules    LessonModule[]
   staff      Staff    @relation(fields: [staffId], references: [id], onDelete: Cascade)
   subject    Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
   @@unique([staffId, subjectId, curriculum, grade])
+}
+
+model LessonModule {
+  id           String   @id @default(cuid())
+  schoolId     String?
+  assignmentId String
+  title        String
+  description  String?
+  term         String?
+  position     Int      @default(0)
+  createdAt    DateTime @default(now())
+  assignment   TeachingAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  items        LessonItem[]
+}
+
+model LessonItem {
+  id        String   @id @default(cuid())
+  schoolId  String?
+  moduleId  String
+  kind      String
+  title     String
+  body      String?
+  url       String?
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  module    LessonModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
 }
 
